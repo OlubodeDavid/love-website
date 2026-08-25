@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For You ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #0d0d0d;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       GENERAL
+    ========================= */
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pink {
+      color: #ff4f91;
+    }
+
+    .small-title {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #ff7aaa;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    .heart {
+      position: absolute;
+      color: #ff6b9d;
+      font-size: 22px;
+      opacity: 0.5;
+      animation: float 8s linear infinite;
+    }
+
+    .heart:nth-child(1) {
+      left: 10%;
+      bottom: -30px;
+      animation-delay: 0s;
+    }
+
+    .heart:nth-child(2) {
+      left: 30%;
+      bottom: -30px;
+      animation-delay: 2s;
+    }
+
+    .heart:nth-child(3) {
+      left: 55%;
+      bottom: -30px;
+      animation-delay: 4s;
+    }
+
+    .heart:nth-child(4) {
+      left: 80%;
+      bottom: -30px;
+      animation-delay: 1s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       PAGE 1
+    ========================= */
+
+    .opening {
+      background:
+        radial-gradient(
+          circle at 50% 20%,
+          #ffb5cf 0%,
+          transparent 20%
+        ),
+        #0d0d0d;
+      text-align: center;
+    }
+
+    .opening-content {
+      max-width: 550px;
+      z-index: 2;
+      animation: appear 1.2s ease;
+    }
+
+    .opening-heart {
+      font-size: 85px;
+      margin-bottom: 20px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    h1 {
+      font-size: clamp(40px, 10vw, 65px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: #ff4f91;
+    }
+
+    .opening-text {
+      color: #d6d6d6;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 50px;
+      background: #ff4f91;
+      color: white;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(255, 79, 145, 0.35);
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: #ff6ba3;
+    }
+
+    /* =========================
+       PAGE 2
+    ========================= */
+
+    .letter-section {
+      background: #f7f7f7;
+      color: #111;
+    }
+
+    .letter-box {
+      width: 100%;
+      max-width: 600px;
+      background: white;
+      padding: 45px 30px;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border-top: 5px solid #ff4f91;
+      z-index: 2;
+      animation: appear 1.2s ease;
+    }
+
+    .letter-box .small-title {
+      color: #ff4f91;
+    }
+
+    .letter-icon {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    .letter-box h2 {
+      font-size: 35px;
+      margin-bottom: 25px;
+    }
+
+    .letter-box h2 span {
+      color: #ff4f91;
+    }
+
+    .letter-box p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #444;
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      text-align: center;
+      color: #ff4f91;
+      font-size: 22px;
+      margin: 25px 0;
+    }
+
+    .letter-box .button {
+      margin-top: 15px;
+    }
+
+    /* =========================
+       PAGE 3
+    ========================= */
+
+    .question-section {
+      background:
+        radial-gradient(
+          circle at 50% 30%,
+          #ff4f91 0%,
+          transparent 15%
+        ),
+        #111;
+      text-align: center;
+    }
+
+    .question-content {
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    .question-heart {
+      font-size: 95px;
+      margin-bottom: 20px;
+      animation: heartbeat 1.3s infinite;
+    }
+
+    .question-content h2 {
+      font-size: clamp(40px, 9vw, 60px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+    }
+
+    .question-content h2 span {
+      color: #ff4f91;
+    }
+
+    .question-text {
+      max-width: 480px;
+      margin: 0 auto 35px;
+      color: #d0d0d0;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+      min-height: 60px;
+    }
+
+    button {
+      border: none;
+      border-radius: 50px;
+      padding: 16px 32px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff4f91;
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 79, 145, 0.4);
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: white;
+      color: #111;
+    }
+
+    .tiny {
+      margin-top: 25px;
+      color: #777;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    /* =========================
+       SUCCESS
+    ========================= */
+
+    #success {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      color: #111;
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .success-content {
+      max-width: 500px;
+      animation: appear 0.8s ease;
+    }
+
+    .success-heart {
+      font-size: 90px;
+      animation: heartbeat 1s infinite;
+    }
+
+    .success-content h2 {
+      font-size: 45px;
+      margin: 20px 0;
+    }
+
+    .success-content h2 span {
+      color: #ff4f91;
+    }
+
+    .success-content p {
+      font-family: Arial, sans-serif;
+      color: #555;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .success-content .button {
+      border: none;
+      margin-top: 30px;
+      cursor: pointer;
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================= */
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       PHONE
+    ========================= */
+
+    @media (max-width: 500px) {
+
+      .letter-box {
+        padding: 35px 22px;
+      }
+
+      .letter-box h2 {
+        font-size: 30px;
+      }
+
+      .opening-heart,
+      .question-heart {
+        font-size: 70px;
+      }
+
+      .buttons {
+        gap: 10px;
+      }
+
+      button {
+        padding: 14px 25px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =========================
+       PART 1
+  ========================= -->
+
+  <section class="opening">
+
+    <div class="heart">♡</div>
+    <div class="heart">♡</div>
+    <div class="heart">♡</div>
+    <div class="heart">♡</div>
+
+    <div class="opening-content">
+
+      <div class="small-title">
+        A LITTLE SOMETHING FOR YOU
+      </div>
+
+      <div class="opening-heart">
+        ♡
+      </div>
+
+      <h1>
+        I have something<br>
+        <span>to tell you.</span>
+      </h1>
+
+      <p class="opening-text">
+        I could have just sent you a message...
+        <br>
+        But you deserve something a little more special.
+        <br><br>
+        So take a moment,
+        and open this. ❤️
+      </p>
+
+      <a href="#letter" class="button">
+        Open My Heart ♡
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       PART 2
+  ========================= -->
+
+  <section class="letter-section" id="letter">
+
+    <div class="letter-box">
+
+      <div class="letter-icon">
+        💌
+      </div>
+
+      <div class="small-title">
+        FROM MY HEART
+      </div>
+
+      <h2>
+        Dear <span>Someone Special</span>,
+      </h2>
+
+      <p>
+        I don't really know when it happened,
+        but somewhere along the way,
+        you became someone I genuinely care about.
+      </p>
+
+      <p>
+        I started appreciating the little things about you —
+        your smile, your personality,
+        the way you make ordinary moments feel special.
+      </p>
+
+      <p>
+        And the truth is...
+        I don't want to keep pretending
+        that you're just another person to me.
+      </p>
+
+      <div class="divider">
+        ♡ &nbsp; ✦ &nbsp; ♡
+      </div>
+
+      <p>
+        You mean more to me than you probably realize.
+        And there's something I've been wanting to ask you.
+      </p>
+
+      <p>
+        So before you leave this page...
+        there's one last thing. ❤️
+      </p>
+
+      <a href="#question" class="button">
+        One Last Question →
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       PART 3
+  ========================= -->
+
+  <section class="question-section" id="question">
+
+    <div class="question-content">
+
+      <div class="small-title">
+        THE QUESTION
+      </div>
+
+      <div class="question-heart">
+        ♡
+      </div>
+
+      <h2>
+        Will you be<br>
+        <span>my girlfriend?</span>
+      </h2>
+
+      <p class="question-text">
+        I can't promise that every day will be perfect,
+        but I can promise to appreciate you,
+        support you, make you laugh,
+        and create beautiful memories with you.
+        <br><br>
+        So... what do you say? ❤️
+      </p>
+
+      <div class="buttons">
+
+        <button class="yes" onclick="sayYes()">
+          YES ♡
+        </button>
+
+        <button class="no" id="noButton" onclick="moveNo()">
+          NO
+        </button>
+
+      </div>
+
+      <p class="tiny">
+        Choose carefully... 👀
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       YES SCREEN
+  ========================= -->
+
+  <div id="success">
+
+    <div class="success-content">
+
+      <div class="success-heart">
+        💗
+      </div>
+
+      <div class="small-title">
+        YOU SAID YES
+      </div>
+
+      <h2>
+        My heart is<br>
+        <span>so happy. 🥹</span>
+      </h2>
+
+      <p>
+        I think this might be one of
+        my favourite moments ever.
+        <br><br>
+        Here's to the laughs,
+        the conversations,
+        the memories,
+        and everything beautiful
+        that's waiting for us.
+        <br><br>
+        I'm really glad it's you. ♡
+      </p>
+
+      <button class="button" onclick="closeSuccess()">
+        ♡
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    function sayYes() {
+
+      document.getElementById("success").style.display = "flex";
+
+      createHearts();
+
+    }
+
+
+    function moveNo() {
+
+      const button =
+        document.getElementById("noButton");
+
+      button.style.position = "fixed";
+
+      const maxX =
+        window.innerWidth -
+        button.offsetWidth -
+        20;
+
+      const maxY =
+        window.innerHeight -
+        button.offsetHeight -
+        20;
+
+      const x =
+        Math.random() * maxX;
+
+      const y =
+        Math.random() * maxY;
+
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+
+    }
+
+
+    function createHearts() {
+
+      const hearts = [
+        "♡",
+        "♥",
+        "💗",
+        "💖",
+        "💕"
+      ];
+
+      for (let i = 0; i < 35; i++) {
+
+        const heart =
+          document.createElement("div");
+
+        heart.innerHTML =
+          hearts[
+            Math.floor(
+              Math.random() * hearts.length
+            )
+          ];
+
+        heart.style.position = "fixed";
+        heart.style.left =
+          Math.random() * 100 + "vw";
+
+        heart.style.top =
+          Math.random() * 100 + "vh";
+
+        heart.style.color = "#ff4f91";
+
+        heart.style.fontSize =
+          20 + Math.random() * 35 + "px";
+
+        heart.style.zIndex = "200";
+
+        heart.style.pointerEvents = "none";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function () {
+          heart.remove();
+        }, 4000);
+
+      }
+
+    }
+
+
+    function closeSuccess() {
+
+      document.getElementById("success").style.display = "none";
+
+    }
+
+  </script>
+
+</body>
+</html>
